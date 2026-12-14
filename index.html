@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f0ed"><title>Banoffee Business</title>
+<style>
+:root{--bg:#f2f0ed;--ink:#302b28;--muted:#827a73;--line:#e6dfd9;--glass:rgba(255,255,255,.82);--gold:#ae8058;--green:#27865c;--red:#c35454}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8f6f3,#e9e3de);font-family:system-ui,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1500px;margin:auto;padding:16px;display:grid;grid-template-columns:220px 1fr;gap:16px;min-height:100vh}
+.glass{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:22px;box-shadow:0 12px 34px #55402d12}
+.side{padding:18px;position:sticky;top:16px;height:calc(100vh - 32px);display:flex;flex-direction:column}.brand{text-align:center;padding:10px}.brand b{display:block;font:italic 30px Georgia;color:#805a3c}.brand span{font-size:35px}
+.nav{display:grid;gap:7px;margin-top:18px}.nav button{background:transparent;text-align:left;padding:12px;border-radius:14px;color:#514943}.nav button.active,.nav button:hover{background:white}
+.sidefoot{margin-top:auto;color:var(--muted);font-size:12px}.main{min-width:0}.top{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.top h1{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.page{display:none}.page.active{display:block}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:14px}.metric,.panel{padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{margin-bottom:14px}.panel h3{font-size:16px;margin:0 0 14px}.btn{background:#302b28;color:white;border-radius:12px;padding:11px 15px}.btn.gold{background:linear-gradient(135deg,#c79a70,#98704d)}.btn.light{background:#fff;color:#443b35;border:1px solid var(--line)}.btn.red{background:#fff0ee;color:var(--red)}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.product{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff9;border-radius:16px;padding:12px}.pic{width:70px;height:70px;border-radius:14px;background:#ead6c2;display:grid;place-items:center;font-size:36px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.empty{text-align:center;color:var(--muted);padding:24px}.cartline{padding:12px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:30px;height:30px}
+.notice{background:#fff7e9;color:#7d603e;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+.posgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.good{color:var(--green);font-weight:650}.bad{color:var(--red);font-weight:650}
+.login{position:fixed;inset:0;background:#33282088;backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:5}.loginbox{background:#faf8f5;padding:26px;border-radius:24px;width:min(400px,100%);box-shadow:0 25px 80px #24170f55}.loginbox h2{text-align:center}.hidden{display:none!important}
+.status{font-size:11px;border-radius:30px;padding:5px 9px;background:#e8f5ed;color:#26724c;white-space:nowrap}.status.off{background:#fff0e9;color:#a34c35}
+@media(max-width:850px){.app{grid-template-columns:1fr;padding:10px}.side{position:static;height:auto;padding:10px}.brand{display:flex;align-items:center;gap:10px;text-align:left;padding:0}.brand b{font-size:22px}.brand span{font-size:27px}.nav{grid-template-columns:repeat(5,1fr);margin-top:10px}.nav button{text-align:center;padding:9px 3px;font-size:11px}.sidefoot{display:none}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric:last-child{grid-column:1/-1}.metric{padding:13px}.metric strong{font-size:20px}.panel{padding:14px}.top{padding:13px}.top h1{font-size:18px}.posgrid,.fields{grid-template-columns:1fr}.wide{grid-column:auto}table{font-size:11px}td,th{padding:8px 4px}}
+@media print{.side,.top button,.btn,.login{display:none!important}.app{display:block;padding:0}.page{display:none!important}#reports{display:block!important}.panel{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side glass">
+  <div class="brand"><span>🍰</span><div><b>Banoffee</b><small class="muted">Sweet Business</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">⌂ ภาพรวม</button><button data-page="pos">🛒 คิดเงิน</button>
+    <button data-page="transactions">▤ รายการเงิน</button><button data-page="reports">▥ รายงาน</button><button data-page="settings" id="settingsNav">⚙ ตั้งค่า</button>
+  </nav>
+  <div class="sidefoot"><p id="who">ยังไม่ได้เข้าสู่ระบบ</p><button class="btn light" onclick="logout()">ออกจากระบบ</button></div>
+</aside>
+<main class="main">
+<header class="top glass"><div><h1 id="title">ภาพรวมธุรกิจ</h1><div class="muted">จัดการร้านบานอฟฟี่ของคุณในที่เดียว</div></div><div class="row"><span class="status" id="cloudStatus">● เชื่อมต่อออนไลน์</span><button class="btn light" onclick="logout()">ออกจากระบบ</button></div></header>
+
+<section id="dashboard" class="page active">
+  <div class="metrics">
+    <div class="metric glass"><small>💳 เงินคงเหลือทั้งหมด</small><strong id="balance">฿0.00</strong><small>เงินสด + เงินโอน</small></div>
+    <div class="metric glass"><small>✦ กำไรสุทธิ</small><strong id="profit">฿0.00</strong><small>จากข้อมูลที่บันทึก</small></div>
+    <div class="metric glass"><small>🛍 ยอดขายรวม</small><strong id="sales">฿0.00</strong><small>ยอดขายที่ยืนยันแล้ว</small></div>
+  </div>
+  <div class="grid">
+    <div class="panel glass"><h3>รายการล่าสุด</h3><div id="recent" class="empty">ยังไม่มีรายการ</div></div>
+    <div class="panel glass"><h3>ยอดเงินแยกตามช่องทาง</h3><p>💵 เงินสด <b id="cash">฿0.00</b></p><p>🏦 เงินโอน <b id="transfer">฿0.00</b></p><div class="notice">เงินทุนเริ่มต้น · ข้อมูลจัดเก็บบนฐานข้อมูลออนไลน์</div></div>
+  </div>
+</section>
+
+<section id="pos" class="page">
+  <div class="posgrid">
+    <div class="panel glass"><h3>สินค้า</h3><div class="product"><div class="pic">🍌</div><div style="flex:1"><b id="productName">Banoffee</b><div class="muted" id="priceLabel">ยังไม่กำหนดราคา</div></div><button class="btn gold" onclick="addCart()">เพิ่ม</button></div><p class="notice" style="margin-top:12px">ตั้งราคาขายและต้นทุนต่อชิ้นก่อนเริ่มคิดเงิน</p></div>
+    <div class="panel glass"><h3>ตะกร้าสินค้า</h3><div id="cart" class="empty">ยังไม่มีสินค้า</div><div class="row" style="margin:14px 0"><b>ยอดรวม</b><b id="cartTotal">฿0.00</b></div><div class="fields"><div><label>ชำระเงิน</label><select id="method"><option value="cash">เงินสด</option><option value="transfer">เงินโอน</option></select></div><div><label>หมายเหตุ</label><input id="saleNote" placeholder="ไม่บังคับ"></div></div><button class="btn gold" style="width:100%;margin-top:12px" onclick="checkout()">ยืนยันการขาย</button></div>
+  </div>
+</section>
+
+<section id="transactions" class="page">
+  <div class="panel glass"><h3>บันทึกรายรับ / รายจ่าย</h3><div class="fields">
+    <div><label>ประเภท</label><select id="kind"><option value="income">รายรับ</option><option value="expense">รายจ่าย</option></select></div>
+    <div><label>หมวดหมู่</label><select id="category"><option>เงินทุน</option><option>วัตถุดิบ</option><option>บรรจุภัณฑ์</option><option>ค่าเดินทาง</option><option>อุปกรณ์</option><option>อื่น ๆ</option></select></div>
+    <div><label>จำนวนเงิน (บาท)</label><input id="amount" type="number" min="0" step=".01" placeholder="0.00"></div>
+    <div><label>ช่องทาง</label><select id="txmethod"><option value="cash">เงินสด</option><option value="transfer">เงินโอน</option></select></div>
+    <div class="wide"><label>รายละเอียด</label><input id="detail" placeholder="เช่น ซื้อวัตถุดิบ"></div>
+  </div><button class="btn gold" style="margin-top:12px" onclick="addTx()">บันทึกรายการ</button></div>
+  <div class="panel glass"><h3>ประวัติการเงิน</h3><div id="txlist" class="empty">ยังไม่มีรายการ</div></div>
+</section>
+
+<section id="reports" class="page"><div class="panel glass"><h3>รายงานสรุปธุรกิจ</h3><div class="fields"><div><label>ตั้งแต่วันที่</label><input id="from" type="date"></div><div><label>ถึงวันที่</label><input id="to" type="date"></div></div><button class="btn gold" style="margin-top:12px" onclick="report()">สร้างรายงาน</button> <button class="btn light" style="margin-top:12px" onclick="window.print()">พิมพ์ / บันทึก PDF</button><div id="reportout" style="margin-top:18px"></div></div></section>
+
+<section id="settings" class="page">
+  <div class="panel glass"><h3>ตั้งค่าร้าน</h3><div class="fields">
+    <div><label>ชื่อร้าน</label><input id="shop" value="Banoffee"></div><div><label>ราคาขายต่อชิ้น</label><input id="price" type="number" min="0" placeholder="ยังไม่กำหนด"></div>
+    <div><label>ต้นทุนต่อชิ้น</label><input id="cost" type="number" min="0" placeholder="ยังไม่กำหนด"></div><div><label>เงินทุนเริ่มต้น</label><input id="opening" type="number" value="0" min="0"></div>
+  </div><button class="btn gold" style="margin-top:12px" onclick="saveSettings()">บันทึกการตั้งค่า</button></div>
+  <div class="panel glass"><h3>สมาชิกและสิทธิ์</h3><div class="notice">Admin สามารถเพิ่มสมาชิก กำหนด PIN และสิทธิ์การใช้งานได้ รหัส PIN จะถูกแฮชก่อนจัดเก็บ</div>
+    <div class="fields" style="margin-top:12px"><div><label>ชื่อสมาชิก</label><input id="newName" placeholder="ชื่อ"></div><div><label>PIN 4–6 หลัก</label><input id="newPin" type="password" inputmode="numeric" maxlength="6"></div><div><label>สิทธิ์</label><select id="editPerm"><option value="yes">คิดเงินและบันทึกรายการ</option><option value="no">ดูข้อมูลเท่านั้น</option></select></div></div>
+    <button class="btn gold" style="margin-top:12px" onclick="addUser()">เพิ่มสมาชิก</button><div id="members" style="margin-top:12px"></div>
+  </div>
+  <div class="panel glass"><h3>สำรองข้อมูล</h3><button class="btn light" onclick="backup()">ส่งออกข้อมูลสำรอง JSON</button><p class="muted">ข้อมูลหลักจัดเก็บบน Supabase และเข้าถึงร่วมกันผ่านเว็บไซต์ออนไลน์</p></div>
+</section>
+</main></div>
+
+<div class="login" id="login"><div class="loginbox"><div style="text-align:center;font-size:38px">🍰</div><h2>Banoffee Business</h2><p class="muted" style="text-align:center">เข้าสู่ระบบด้วยชื่อสมาชิกและ PIN</p>
+<label>ชื่อผู้ใช้งาน</label><input id="loginName" value="Admin" autocomplete="username" placeholder="เช่น Admin">
+<label style="margin-top:12px">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="กรอกรหัส PIN">
+<button class="btn gold" style="width:100%;margin-top:14px" onclick="login()">เข้าสู่ระบบ</button><p id="err" style="color:#c44e4e;text-align:center;font-size:12px"></p><p class="muted" style="text-align:center;font-size:11px">Admin เริ่มต้นใช้ PIN ที่ตั้งไว้ใน Vercel Environment Variables</p></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const blank=()=>({settings:{shop:'Banoffee',price:null,cost:null,opening:0},tx:[],sales:[]});
+let d=blank(),user=null,cart=0,users=[];
+const canEdit=()=>!!(user&&(user.admin||user.edit));
+async function api(url,options={}) {
+  const res=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
+  const body=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(body.error||'เกิดข้อผิดพลาด');
+  return body;
+}
+function setStatus(ok,msg){$('cloudStatus').textContent=ok?'● '+(msg||'เชื่อมต่อออนไลน์'):'● '+(msg||'เชื่อมต่อไม่ได้');$('cloudStatus').classList.toggle('off',!ok)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadData(){const r=await api('/api/data');d=r.data||blank();d.settings=d.settings||blank().settings;d.tx=d.tx||[];d.sales=d.sales||[];render()}
+async function saveData(){try{await api('/api/data',{method:'PUT',body:JSON.stringify({data:d})});setStatus(true,'บันทึกแล้ว')}catch(e){setStatus(false,'บันทึกไม่สำเร็จ');alert(e.message);throw e}}
+async function login(){try{$('err').textContent='กำลังตรวจสอบ...';const r=await api('/api/auth',{method:'POST',body:JSON.stringify({name:$('loginName').value.trim(),pin:$('pin').value})});user=r.user;await loadData();$('login').style.display='none';$('who').textContent='ผู้ใช้งาน: '+user.name;$('settingsNav').classList.toggle('hidden',!user.admin);$('settings').classList.toggle('hidden',!user.admin);if(!user.admin&&$('settings').classList.contains('active'))go('dashboard');setStatus(true,'เชื่อมต่อออนไลน์');}catch(e){$('err').textContent=e.message}}
+async function logout(){try{await api('/api/auth',{method:'DELETE'})}catch{}user=null;cart=0;$('pin').value='';$('login').style.display='grid';$('err').textContent='';$('loginName').value='Admin'}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function go(p){if(p==='settings'&&!user?.admin)return;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('title').textContent={dashboard:'ภาพรวมธุรกิจ',pos:'หน้าคิดเงิน (POS)',transactions:'รายการรับเข้า / จ่ายออก',reports:'รายงานธุรกิจ',settings:'ตั้งค่าร้าน'}[p]}
+function calc(){let inc=d.tx.filter(x=>x.kind==='income').reduce((a,x)=>a+x.amount,0),out=d.tx.filter(x=>x.kind==='expense').reduce((a,x)=>a+x.amount,0),sales=d.sales.reduce((a,x)=>a+x.total,0),cost=d.sales.reduce((a,x)=>a+x.cost,0),cash=Number(d.settings.opening||0)+d.tx.filter(x=>x.method==='cash').reduce((a,x)=>a+(x.kind==='income'?x.amount:-x.amount),0)+d.sales.filter(x=>x.method==='cash').reduce((a,x)=>a+x.total,0),transfer=d.tx.filter(x=>x.method==='transfer').reduce((a,x)=>a+(x.kind==='income'?x.amount:-x.amount),0)+d.sales.filter(x=>x.method==='transfer').reduce((a,x)=>a+x.total,0);return{balance:Number(d.settings.opening||0)+inc-out+sales,profit:sales-cost+inc-out,sales,cash,transfer}}
+function render(){let c=calc();$('balance').textContent=fmt(c.balance);$('profit').textContent=fmt(c.profit);$('sales').textContent=fmt(c.sales);$('cash').textContent=fmt(c.cash);$('transfer').textContent=fmt(c.transfer);$('priceLabel').textContent=d.settings.price?fmt(d.settings.price)+' / ชิ้น':'ยังไม่กำหนดราคา';$('productName').textContent=d.settings.shop||'Banoffee';$('shop').value=d.settings.shop||'Banoffee';$('price').value=d.settings.price??'';$('cost').value=d.settings.cost??'';$('opening').value=d.settings.opening??0;renderCart();renderTx();renderRecent();if(user?.admin)renderMembers()}
+function addCart(){if(!canEdit())return alert('ไม่มีสิทธิ์คิดเงิน');if(!(d.settings.price>0))return alert('กรุณาตั้งราคาขายก่อน');cart++;renderCart()}
+function renderCart(){$('cart').innerHTML=cart?`<div class="cartline row"><div>🍌 ${esc(d.settings.shop||'Banoffee')}<div class="muted">${fmt(d.settings.price)} / ชิ้น</div></div><div class="qty"><button onclick="cart=Math.max(0,cart-1);renderCart()">−</button><b>${cart}</b><button onclick="cart++;renderCart()">+</button></div></div>`:'<div class="empty">ยังไม่มีสินค้าในตะกร้า</div>';$('cartTotal').textContent=fmt(cart*(d.settings.price||0))}
+async function checkout(){if(!canEdit())return alert('ไม่มีสิทธิ์คิดเงิน');if(!cart)return alert('เพิ่มสินค้าก่อน');d.sales.push({id:crypto.randomUUID(),date:new Date().toISOString(),qty:cart,total:cart*d.settings.price,cost:cart*(d.settings.cost||0),method:$('method').value,note:$('saleNote').value});const old=cart;cart=0;try{await saveData();render();$('saleNote').value='';alert('บันทึกการขายแล้ว')}catch{cart=old;renderCart()}}
+async function addTx(){if(!canEdit())return alert('ไม่มีสิทธิ์บันทึกรายการ');let amount=Number($('amount').value);if(!(amount>0))return alert('ใส่จำนวนเงินให้ถูกต้อง');d.tx.push({id:crypto.randomUUID(),date:new Date().toISOString(),kind:$('kind').value,category:$('category').value,amount,method:$('txmethod').value,note:$('detail').value});try{await saveData();$('amount').value='';$('detail').value='';render()}catch{}}
+function renderTx(){let rows=d.tx.slice().reverse();$('txlist').innerHTML=rows.length?`<table><tr><th>รายการ</th><th>ช่องทาง</th><th>ยอด</th><th></th></tr>${rows.map(x=>`<tr><td>${esc(x.category)}<div class="muted">${new Date(x.date).toLocaleDateString('th-TH')} · ${esc(x.note)}</div></td><td>${x.method==='cash'?'สด':'โอน'}</td><td class="${x.kind==='income'?'good':'bad'}">${x.kind==='income'?'+':'−'}${fmt(x.amount)}</td><td>${user?.admin?`<button class="btn light" onclick="delTx('${x.id}')">ลบ</button>`:''}</td></tr>`).join('')}</table>`:'<div class="empty">ยังไม่มีรายการบันทึก</div>'}
+async function delTx(id){if(!user?.admin)return alert('เฉพาะ Admin ลบรายการได้');if(confirm('ลบรายการนี้?')){d.tx=d.tx.filter(x=>x.id!==id);try{await saveData();render()}catch{}}}
+function renderRecent(){let a=[...d.sales.map(s=>({date:s.date,note:'ขาย '+(d.settings.shop||'Banoffee')+' × '+s.qty,amount:s.total,kind:'income'})),...d.tx.map(x=>({...x,note:x.category+' '+x.note}))].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,6);$('recent').innerHTML=a.length?`<table>${a.map(x=>`<tr><td>${esc(x.note)}<div class="muted">${new Date(x.date).toLocaleString('th-TH')}</div></td><td class="${x.kind==='income'?'good':'bad'}">${x.kind==='income'?'+':'−'}${fmt(x.amount)}</td></tr>`).join('')}</table>`:'ยังไม่มีรายการ'}
+async function saveSettings(){if(!user?.admin)return;d.settings.shop=$('shop').value;d.settings.price=$('price').value===''?null:Number($('price').value);d.settings.cost=$('cost').value===''?null:Number($('cost').value);d.settings.opening=Number($('opening').value)||0;try{await saveData();render();alert('บันทึกการตั้งค่าแล้ว')}catch{}}
+async function refreshUsers(){const r=await api('/api/users');users=r.users||[];renderMembers()}
+async function addUser(){if(!user?.admin)return;let name=$('newName').value.trim(),pin=$('newPin').value;if(!name||!/^\d{4,6}$/.test(pin))return alert('กรอกชื่อและ PIN 4–6 หลัก');try{await api('/api/users',{method:'POST',body:JSON.stringify({name,pin,edit:$('editPerm').value==='yes'})});$('newName').value='';$('newPin').value='';await refreshUsers();alert('เพิ่มสมาชิกแล้ว')}catch(e){alert(e.message)}}
+async function removeUser(id){if(!user?.admin||!confirm('ลบสมาชิกนี้?'))return;try{await api('/api/users?id='+encodeURIComponent(id),{method:'DELETE'});await refreshUsers()}catch(e){alert(e.message)}}
+function renderMembers(){$('members').innerHTML=users.map(u=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #eee"><span><b>${esc(u.name)}</b><div class="muted">${u.admin?'Admin':u.edit?'ทำรายการได้':'ดูอย่างเดียว'}</div></span>${u.admin?'':`<button class="btn light" onclick="removeUser('${u.id}')">ลบ</button>`}</div>`).join('')}
+function report(){let f=$('from').value,t=$('to').value,ok=x=>(!f||x.date.slice(0,10)>=f)&&(!t||x.date.slice(0,10)<=t),s=d.sales.filter(ok),x=d.tx.filter(ok),sale=s.reduce((a,v)=>a+v.total,0),cost=s.reduce((a,v)=>a+v.cost,0),income=x.filter(v=>v.kind==='income').reduce((a,v)=>a+v.amount,0),expense=x.filter(v=>v.kind==='expense').reduce((a,v)=>a+v.amount,0);$('reportout').innerHTML=`<table><tr><td>ยอดขาย</td><td>${fmt(sale)}</td></tr><tr><td>รายรับอื่น</td><td>${fmt(income)}</td></tr><tr><td>ต้นทุนสินค้าที่ขาย</td><td>${fmt(cost)}</td></tr><tr><td>รายจ่าย</td><td>${fmt(expense)}</td></tr><tr><th>กำไรสุทธิโดยประมาณ</th><th>${fmt(sale-cost+income-expense)}</th></tr><tr><td>จำนวนบิลขาย</td><td>${s.length}</td></tr></table>`}
+function backup(){const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='banoffee-backup.json';a.click();URL.revokeObjectURL(url)}
+(async function init(){try{const r=await api('/api/auth');if(r.user){user=r.user;await loadData();$('login').style.display='none';$('who').textContent='ผู้ใช้งาน: '+user.name;$('settingsNav').classList.toggle('hidden',!user.admin);$('settings').classList.toggle('hidden',!user.admin);if(user.admin)await refreshUsers();setStatus(true,'เชื่อมต่อออนไลน์')}else{$('login').style.display='grid';setStatus(false,'รอเข้าสู่ระบบ')}}catch(e){setStatus(false,'ยังไม่ได้ตั้งค่าฐานข้อมูล');$('login').style.display='grid';$('err').textContent='ระบบยังไม่พร้อม: '+e.message}})();
+</script>
+</body></html>
